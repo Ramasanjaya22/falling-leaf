@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Falling Leaf</title>
+<meta name="description" content="A small, calm game: sweep the little cubes back to their leaf.">
+<link rel="icon" href="data:,">
+<style>
+	html, body { margin: 0; height: 100%; overflow: hidden; background: #fff; color: rgb(41, 61, 26); font-family: 'Leaf Sans', sans-serif; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+	#canvas { position: fixed; display: block; }
+	.sheet { position: fixed; left: 0; top: 0; width: 1600px; height: 960px; transform-origin: 0 0; pointer-events: none; }
+	.sheet div, .sheet button { position: absolute; white-space: nowrap; line-height: 1.362; -webkit-text-stroke: 8px rgba(255, 255, 255, 0.75); paint-order: stroke fill; }
+	.sheet .screen { left: 0; top: 0; -webkit-text-stroke: 0; }
+	.sheet button { pointer-events: auto; border: 0; background: none; padding: 4px; margin: 0; font-family: inherit; color: inherit; cursor: pointer; }
+	.sheet button:hover, .sheet button:active { color: rgb(115, 153, 51); }
+	.sheet .percent { opacity: 0.55; }
+	.sheet .touch-only, .sheet .turn, .sheet [hidden] { display: none; }
+	.touch .sheet .touch-only { display: block; }
+	.touch.portrait .sheet .turn { display: block; }
+	.touch .sheet button { padding: 16px; margin: -12px 0 0 -12px; }
+	#pause { position: fixed; right: 8px; top: calc(8px + env(safe-area-inset-top)); z-index: 3; padding: 14px; border: 0; background: rgba(255, 255, 255, 0.75); border-radius: 6px; font-family: inherit; color: inherit; }
+	#pause[hidden] { display: none; }
+	#cursor { pointer-events: none; }
+	body.playing { cursor: none; }
+	#status { position: fixed; inset: 0; display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: center; background: #fff; font-size: 16px; }
+	#progress { width: min(240px, 60vw); accent-color: rgb(115, 153, 51); }
+	#credit { position: fixed; right: 6px; bottom: calc(4px + env(safe-area-inset-bottom)); max-width: calc(100vw - 12px); font: 11px sans-serif; opacity: 0.75; padding: 1px 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.75); text-align: right; }
+	#credit a { color: inherit; }
+</style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<div id="ring" class="sheet" style="z-index: 1">
+<svg width="1600" height="960" style="overflow: visible">
+	<g id="cursor" style="display: none">
+		<circle r="60" fill="none" stroke="rgba(41, 61, 26, 0.28)" stroke-width="2"/>
+		<circle r="3" fill="rgba(41, 61, 26, 0.45)"/>
+	</g>
+</svg>
+</div>
+<div id="ui" class="sheet" style="z-index: 2"></div>
+<div id="credit" style="z-index: 3">Piano: <a href="https://archive.org/details/SalamanderGrandPianoV3" target="_blank" rel="noopener">Salamander Grand Piano V3</a> by Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> (edited)</div>
+<div id="status" style="z-index: 4"><div id="message">Loading…</div><progress id="progress" max="1" value="0"></progress></div>
+<noscript>This game needs JavaScript.</noscript>
+<script type="module" src="game.js"></script>
+</body>
+</html>

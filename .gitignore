@@ -1,0 +1,4 @@
+.godot/
+/out/
+/build/
+web/node_modules/
